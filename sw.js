@@ -1,4 +1,4 @@
-const CACHE_NAME = "hide-anodos-pro-20261018-v1-questionnaire-scope-20261006-v6-accreditation-load-fix-20261006-v1-professional-tool-description-20261006-v1-document-attribution-20261006-v2-profile-evidence-recovery-20261003-v1-company-research-flow-20261003-v1-fictional-company-example-20261003-v1-hide-expert-cta-20261003-v1-pro-access-20261003-v1-pro-menu-20261002-v1-pro-menu-20260930-v3-company-profile-20260930-v1-contract-check-link-20260918-v1-quality-access-20260917-v2-quality-findings-only-20260917-v1-focus-music-20260916-v4-spotlight-no-pro-20260915-v1-hero-fish-20260914-v1-hero-twenty-20260914-v1-hero-spotlight-20260914-v1-quality-pdf-compact-20260914-v1-quality-tables-war-20260914-v1-hero-fullhd-slow-20260914-v1-osint-addresses-20260913-v1-questionnaire-dossier-20260913-v1-my-documents-20260913-v1-random-hero-20260913-v1-osint-assets-20260913-v2-insurance-uk-defaults-20260913-questionnaire-object-name-20260913-v1-home-scroll-20260913-logo-text-only-20260913-en-v1-platform-shell-anodos-pro-gate-20260912-quality-v6-consultation-v1-analysis-consent-v1-review-layout-v1-review-intro-v1-review-panels-v1-insurance-news-da92d520011e";
+const CACHE_NAME = "scanner-20261218-v1-hide-anodos-pro-20261018-v1-questionnaire-scope-20261006-v6-accreditation-load-fix-20261006-v1-professional-tool-description-20261006-v1-document-attribution-20261006-v2-profile-evidence-recovery-20261003-v1-company-research-flow-20261003-v1-fictional-company-example-20261003-v1-hide-expert-cta-20261003-v1-pro-access-20261003-v1-pro-menu-20261002-v1-pro-menu-20260930-v3-company-profile-20260930-v1-contract-check-link-20260918-v1-quality-access-20260917-v2-quality-findings-only-20260917-v1-focus-music-20260916-v4-spotlight-no-pro-20260915-v1-hero-fish-20260914-v1-hero-twenty-20260914-v1-hero-spotlight-20260914-v1-quality-pdf-compact-20260914-v1-quality-tables-war-20260914-v1-hero-fullhd-slow-20260914-v1-osint-addresses-20260913-v1-questionnaire-dossier-20260913-v1-my-documents-20260913-v1-random-hero-20260913-v1-osint-assets-20260913-v2-insurance-uk-defaults-20260913-questionnaire-object-name-20260913-v1-home-scroll-20260913-logo-text-only-20260913-en-v1-platform-shell-anodos-pro-gate-20260912-quality-v6-consultation-v1-analysis-consent-v1-review-layout-v1-review-intro-v1-review-panels-v1-insurance-news-da92d520011e";
 const ASSETS = [
   // INSURANCE NEWS ASSETS BEGIN
   "./news.html",
@@ -117,6 +117,14 @@ const ASSETS = [
   "./articles/ebrd-ese-war-damage-business-assets.html",
   "./articles/nbu-property-insurance-fourth-quarter-2025.html",
   // INSURANCE NEWS ASSETS END
+  "./scanner.html",
+  "./scanner.css?v=1",
+  "./scanner.mjs?v=1",
+  "./scanner-media.mjs?v=1",
+  "./scanner-pdf.mjs?v=1",
+  "./scanner-worker.mjs?v=1",
+  "./scanner-process.mjs?v=1",
+  "./scanner-detect.mjs?v=1",
 "./pro-access.js?v=1",
 "./focus-music.js?v=4",
   "./focus-music.css?v=4",
@@ -125,7 +133,7 @@ const ASSETS = [
 "./my-documents.js?v=2",
   "./my-documents.css?v=1",
   "./site-language.js?v=2",
-  "./site-english.js?v=11",
+  "./site-english.js?v=12",
   "./site-language.css?v=1",
   "./pro-access.css?v=1",
   "./site-navigation.js?v=7",
@@ -284,6 +292,7 @@ self.addEventListener("fetch", (event) => {
     const isContractCheck = url.pathname === "/check" || url.pathname === "/check/" || url.pathname === "/check/index.html";
     const fallback = isContractCheck ? "./check/index.html"
       : url.pathname === "/contract-quality.html" ? "./contract-quality.html"
+      : url.pathname.endsWith("/scanner.html") ? "./scanner.html"
       : url.pathname.endsWith("/geocode.html") ? "./geocode.html" : "./index.html";
     event.respondWith(fetch(new Request(event.request, { cache: "reload" })).catch(() => caches.match(fallback)));
     return;

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1e32">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; worker-src 'self' blob:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Сканер документів — Anodos</title>
+  <meta name="description" content="Вирівняйте фото документів, приберіть тіні та об’єднайте сторінки в один PDF. Обробка відбувається на вашому пристрої.">
+  <link rel="canonical" href="https://anodos.com.ua/scanner.html">
+  <link rel="icon" href="./assets/icon.svg?v=7" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest?v=7">
+  <link rel="stylesheet" href="./site-theme.css?v=8">
+  <link rel="stylesheet" href="./site-language.css?v=1">
+  <link rel="stylesheet" href="./scanner.css?v=1">
+</head>
+<body class="editorial-tool">
+<header class="site-header">
+  <div class="site-masthead">
+    <a class="site-brand" href="./" data-site-home aria-label="Анодос - головна">
+  <span>Ανοδος</span>
+</a>
+    <button class="site-menu-toggle" type="button" data-site-menu aria-controls="siteNavigation" aria-expanded="false" aria-label="Відкрити меню"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="site-navigation" id="siteNavigation" aria-label="Основна навігація">
+    <div class="site-navigation-links">
+      <a href="./news.html" data-insurance-news-link>Страховий огляд</a>
+      <details class="site-environment" data-site-environment>
+        <summary>Середовище <span class="site-chevron" aria-hidden="true">⌄</span></summary>
+        <nav class="site-environment-options" aria-label="Обрати середовище">
+          <a href="./?space=learning" data-site-space="learning">Навчання</a>
+          <a href="./?space=products" data-site-space="products">Страхування</a>
+        </nav>
+      </details>
+      <a href="./?section=tools">Інструменти</a>
+      <a href="./?space=products&amp;view=glossary" data-site-view="glossary">Довідники</a>
+      <a href="./?space=products&amp;view=documents" data-site-view="documents" data-site-personal>Мої документи</a>
+    </div>
+    <div class="site-navigation-meta"><div class="site-language-switch" data-language-switch role="group" aria-label="Мова"><button type="button" data-language="uk" lang="uk" aria-label="Українська" aria-pressed="true">UA</button><span aria-hidden="true">/</span><button type="button" data-language="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div><a class="site-search-link" href="./?space=products&amp;section=search" data-site-search aria-label="Пошук на сайті"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg></a></div>
+  </nav>
+</header>
+<main id="scanner">
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="add" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="1"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="crop" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M7 8l10-2v11L7 16Z"/></symbol>
+    <symbol id="rotate" viewBox="0 0 24 24"><path d="M21 5v6h-6m6 0a9 9 0 1 0-2 7"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></symbol>
+  </svg>
+  <input type="file" id="photos" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif,.jpg,.jpeg,.png,.webp" hidden>
+  <input type="file" id="shot" accept="image/*" capture="environment" hidden>
+  <div id="intro">
+    <div class="intro-text">
+      <a class="back" href="./?section=tools"><span aria-hidden="true">←</span> Інструменти</a>
+      <h1>Сканер документів</h1>
+      <p>Додайте фото сторінок. Anodos вирівняє аркуші, освітлить фон і збере все в один PDF.</p>
+      <div class="upload-actions">
+        <button class="primary" data-pick="photos"><svg><use href="#add"/></svg>Вибрати фото</button>
+        <button class="mobile-camera" data-pick="shot"><svg><use href="#camera"/></svg>Зробити фото</button>
+        <span class="drag-hint">або перетягніть їх сюди</span>
+      </div>
+      <div class="formats">JPG · PNG · HEIC · WebP</div>
+    </div>
+    <div class="illustration" aria-hidden="true">
+      <svg viewBox="0 0 460 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#bad4df"/></pattern>
+          <linearGradient id="shade" x2="0" y2="1"><stop stop-color="#64c7df" stop-opacity="0"/><stop offset="1" stop-color="#50c3df" stop-opacity=".42"/></linearGradient>
+          <filter id="shadow" x="-.4" y="-.4" width="1.8" height="1.8"><feDropShadow dx="3" dy="10" stdDeviation="10" flood-color="#123944" flood-opacity=".18"/></filter>
+          <g id="sheet"><rect width="176" height="248" rx="2" fill="#fff"/><path d="M23 34H99" stroke="#16375a" stroke-width="8"/><path d="M23 52H84M23 79H153M23 89H143M23 99H150M23 109H90M23 131H145M23 141H153M23 151H134M23 161H151M23 171H83M23 212H87" stroke="#a6bac6" stroke-width="3"/></g>
+        </defs>
+        <rect width="460" height="380" fill="url(#dots)"/>
+        <use href="#sheet" transform="rotate(-15 230 190) translate(118 62)" filter="url(#shadow)"/>
+        <use href="#sheet" transform="rotate(15 230 190) translate(166 62)" filter="url(#shadow)"/>
+        <use href="#sheet" transform="translate(142 66)" filter="url(#shadow)"/>
+        <g stroke="#187cb2"><circle cx="269" cy="268" r="20" stroke-width="2"/><circle cx="269" cy="268" r="15" stroke-width="2" stroke-dasharray="2 2"/><path d="m261 268 6 5 10-11" stroke-width="2"/>
+          <path d="M164 277q40-47 23-11t13 2q9-12 3 1t19-5l-10 7 24-7" stroke-width="1.6"/></g>
+        <path d="M124 75V49h26m160 0h26v26M124 305v26h26m160 0h26v-26" stroke="#006e92" stroke-width="3"/>
+        <rect x="142" y="120" width="176" height="71" fill="url(#shade)"/>
+        <path d="M106 191H354" stroke="#00a3bd" stroke-width="2.5"/>
+      </svg>
+    </div>
+  </div>
+  <div id="progress" role="status" hidden><progress></progress><span></span><button id="stop" hidden>Зупинити</button></div>
+  <div id="importIssue" role="alert" hidden translate="no"><span></span><button class="link"></button></div>
+  <div id="notice" role="status" hidden translate="no"></div>
+  <div id="editor" hidden>
+    <div class="document-bar">
+      <h1>Сканер документів</h1>
+      <div class="row">
+        <button data-pick="photos"><svg><use href="#add"/></svg>Додати фото</button>
+        <button data-pick="shot" class="mobile-camera" aria-label="Зробити фото"><svg><use href="#camera"/></svg></button>
+        <button class="link" id="clear">Очистити</button>
+      </div>
+    </div>
+    <div class="work">
+      <section class="view">
+        <button id="inspect" aria-label="Збільшити сторінку"><img id="preview" alt="Попередній перегляд"><svg><use href="#zoom"/></svg></button>
+        <div class="page-tools">
+          <button id="cropPage"><svg><use href="#crop"/></svg>Межі</button>
+          <button id="rotatePage"><svg><use href="#rotate"/></svg>Повернути</button>
+          <button id="deletePage" aria-label="Видалити сторінку"><svg><use href="#trash"/></svg></button>
+        </div>
+      </section>
+      <section class="order">
+        <div class="row between"><strong id="counter" translate="no"></strong>
+          <div class="row" id="position">
+            <span id="moveLabel" translate="no"></span>
+            <button id="earlier" aria-label="Перемістити сторінку ліворуч" title="Перемістити сторінку ліворуч">←</button>
+            <button id="later" aria-label="Перемістити сторінку праворуч" title="Перемістити сторінку праворуч">→</button>
+          </div>
+        </div>
+        <div id="pages" role="group" aria-label="Сторінки PDF" translate="no"></div>
+      </section>
+      <section class="settings">
+        <div id="checkEdges" hidden>Перевірте краї аркуша. За потреби натисніть «Межі».</div>
+        <div class="segment" role="group" aria-label="Обробка сторінки">
+          <button data-mode="color">Колір</button><button data-mode="gray">Відтінки сірого</button><button data-mode="original">Оригінал</button>
+        </div>
+        <label for="filename">Назва файлу</label>
+        <div class="file"><input id="filename" autocomplete="off" maxlength="100" placeholder="Скан" spellcheck="false"><span>.pdf</span></div>
+        <label class="copy"><input id="saveCopy" type="checkbox">Зберегти копію в «Мої документи» у цьому браузері</label>
+        <button id="export" class="primary"><svg><use href="#download"/></svg>Завантажити PDF <span id="size" translate="no"></span></button>
+      </section>
+    </div>
+  </div>
+  <p class="privacy"><svg><use href="#lock"/></svg>Фото обробляються на вашому пристрої й не передаються на сервер.</p>
+  <noscript>Увімкніть JavaScript, щоб скористатися сканером.</noscript>
+  <dialog id="bounds" aria-labelledby="cropTitle">
+    <h2 id="cropTitle">Межі аркуша</h2>
+    <p>Перетягніть точки до кутів аркуша.</p>
+    <div class="mat">
+      <div id="surface">
+        <img id="raw" draggable="false" alt="Фото для налаштування меж">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path fill-rule="evenodd" id="mask"/></svg>
+        <button aria-label="Верхній лівий кут"></button><button aria-label="Верхній правий кут"></button>
+        <button aria-label="Нижній правий кут"></button><button aria-label="Нижній лівий кут"></button>
+      </div>
+    </div>
+    <div class="crop-actions">
+      <div class="row"><button id="auto" class="link">Авто</button><button id="all" class="link">Весь кадр</button></div>
+      <div class="row"><button data-close>Скасувати</button><button id="apply" class="primary">Застосувати</button></div>
+    </div>
+  </dialog>
+  <dialog id="detail" aria-label="Перегляд сторінки"><button data-close>Закрити</button><div><img alt="Сторінка PDF"></div></dialog>
+  <dialog id="discard" aria-labelledby="discardTitle"><h2 id="discardTitle">Прибрати всі сторінки?</h2><p>Завантажені PDF залишаться на пристрої.</p><div class="row"><button data-close>Скасувати</button><button id="confirmClear" class="primary">Очистити</button></div></dialog>
+</main>
+<footer class="site-footer">
+  <div class="site-footer-top"><a class="site-brand" href="./" data-site-home aria-label="Анодос - головна">
+  <span>Ανοδος</span>
+</a><button type="button" class="site-back-top" data-site-top aria-label="На початок сторінки">↑</button></div>
+  <div class="site-footer-columns">
+    <div><h2>Навчання</h2><a href="./?space=learning&amp;section=modules" data-site-browse="learning">Навчальні модулі</a><a href="./?space=learning&amp;view=progress" data-site-view="progress">Особистий прогрес</a></div>
+    <div><h2>Страхування</h2><a href="./?space=products&amp;section=modules" data-site-browse="products">Страхові продукти</a><a href="./?space=products&amp;view=law" data-site-view="law">Закон про страхування</a><a href="./?space=products&amp;view=glossary" data-site-view="glossary">Страховий словник</a></div>
+    <div><h2>Інструменти</h2><a href="./contract-quality.html">Оцінка договору</a><a href="./?space=products&amp;view=bank-accreditation" data-site-view="bank-accreditation">Акредитація в банках</a><a href="./scanner.html">Сканер документів</a><a href="./geocode.html">Адреса в GPS</a><a href="./?section=tools" data-site-scroll="tools">Усі інструменти</a></div>
+  </div>
+  <div class="site-footer-bottom"><span>© 2026 Ανοδος</span><span>Знання та інструменти для роботи зі страхуванням.</span></div>
+</footer>
+<script src="./site-english.js?v=12"></script>
+<script src="./site-language.js?v=2"></script>
+<script src="./my-documents.js?v=2"></script>
+<script src="./site-navigation.js?v=7"></script>
+<script type="module" src="./scanner.mjs?v=1"></script>
+</body>
+</html>
